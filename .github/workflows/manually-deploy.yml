@@ -1,5 +1,6 @@
 name: Manual Feature Deployment Test
-# workflow file for testing manual deployment of feature branches to different environments
+
+# Workflow for testing manual deployment of feature branches
 
 on:
   workflow_dispatch:
@@ -43,6 +44,12 @@ jobs:
             exit 1
           fi
 
+      - name: Simulate Dependency Installation
+        run: |
+          echo "Installing dependencies..."
+          sleep 5
+          echo "Dependencies installed successfully"
+
       - name: Simulate Build
         run: |
           echo "Starting build..."
@@ -58,3 +65,5 @@ jobs:
       - name: Final Status
         run: |
           echo "Workflow completed successfully"
+
+# testing push
